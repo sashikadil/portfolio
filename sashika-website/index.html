@@ -27,16 +27,17 @@ section,footer{scroll-margin-top:96px}
 .stack-label{display:none}
 @media (max-width: 860px){.stack-line{display:none}.stack-label{display:block;width:100%}.stack-col{flex-basis:100% !important;gap:12px !important}.stack-col>div{height:auto !important;min-height:56px}}
 a{color:#F2F2F2}a:hover{color:#FF7A45}
-.reel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:20px}
-.reel{position:relative;display:block;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#1A1A1A;border:1px solid rgba(255,255,255,.08);text-decoration:none;color:#F2F2F2;isolation:isolate;transition:border-color .25s ease,transform .25s ease}
+.reel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:22px}
+.reel{display:block;text-decoration:none;color:#F2F2F2}
+.reel-media{position:relative;display:block;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#1A1A1A;border:1px solid rgba(255,255,255,.08);transition:border-color .25s ease,transform .25s ease}
+.reel:hover .reel-media{border-color:rgba(255,122,69,.5);transform:translateY(-2px)}
 .reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#1A1A1A}
-.reel-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.74) 0%,rgba(0,0,0,.2) 38%,rgba(0,0,0,0) 64%);pointer-events:none}
-.reel-ig{position:absolute;top:12px;right:12px;width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:rgba(18,18,18,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);pointer-events:none}
-.reel-play{position:absolute;left:50%;top:50%;translate:-50% -50%;width:52px;height:52px;border-radius:999px;display:grid;place-items:center;background:rgba(18,18,18,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .25s ease,scale .25s ease;pointer-events:none}
-.reel-cap{position:absolute;left:14px;right:14px;bottom:12px;font-size:14px;line-height:1.35;font-weight:600;pointer-events:none}
+.reel-ig{position:absolute;right:10px;bottom:10px;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:rgba(18,18,18,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);pointer-events:none}
+.reel-play{position:absolute;left:50%;top:50%;translate:-50% -50%;width:50px;height:50px;border-radius:999px;display:grid;place-items:center;background:rgba(18,18,18,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .25s ease,scale .25s ease;pointer-events:none}
 .reel.is-playing .reel-play{opacity:0;scale:.86}
-.reel:hover{border-color:rgba(255,122,69,.5);transform:translateY(-2px)}
-@media (prefers-reduced-motion:reduce){.reel,.reel-play{transition:none}.reel:hover{transform:none}}
+.reel-cap{display:block;margin:12px 2px 0;font-size:14px;line-height:1.4;font-weight:600;color:#F2F2F2}
+.reel:hover .reel-cap{color:#FF7A45}
+@media (prefers-reduced-motion:reduce){.reel-media,.reel-play{transition:none}.reel:hover .reel-media{transform:none}}
 .marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .marquee-track{animation:logos-ltr 55s linear infinite}
 .marquee:hover .marquee-track{animation-play-state:paused}
@@ -255,33 +256,37 @@ img{max-width:100%}
 <a href="https://www.instagram.com/sashikadilshan28/" target="_blank" rel="noopener noreferrer" style="flex: none; text-decoration: none; padding: 14px 26px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.18); color: #F2F2F2; font-weight: 600; white-space: nowrap">Follow @sashikadilshan28</a>
 </div>
 <div class="reel-grid">
-<a class="reel" href="https://www.instagram.com/sashikadilshan28/" target="_blank" rel="noopener noreferrer" aria-label="Watch on Instagram: Why your CPA spikes after you scale">
-<video src="images/reels/reel-1.mp4" poster="images/reels/reel-1.jpg" muted loop playsinline preload="metadata"></video>
-<span class="reel-shade" aria-hidden="true"></span>
+<a class="reel" href="https://www.instagram.com/sashikadilshan28/" target="_blank" rel="noopener noreferrer" aria-label="Watch on Instagram: 3x ROAS and still losing $3 an order">
+<span class="reel-media">
+<video src="images/reels/reel-1.mp4" poster="images/reels/reel-1.webp" muted loop playsinline preload="metadata"></video>
 <span class="reel-ig" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F2F2F2" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.7" cy="6.3" r="1.1" fill="#F2F2F2" stroke="none"/></svg></span>
 <span class="reel-play" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="#F2F2F2" aria-hidden="true"><path d="M8 5.1v13.8L19 12z"/></svg></span>
-<span class="reel-cap">Why your CPA spikes after you scale</span>
+</span>
+<span class="reel-cap">3x ROAS and still losing $3 an order</span>
 </a>
-<a class="reel" href="https://www.instagram.com/sashikadilshan28/" target="_blank" rel="noopener noreferrer" aria-label="Watch on Instagram: The one Meta setting wasting your budget">
-<video src="images/reels/reel-2.mp4" poster="images/reels/reel-2.jpg" muted loop playsinline preload="metadata"></video>
-<span class="reel-shade" aria-hidden="true"></span>
+<a class="reel" href="https://www.instagram.com/sashikadilshan28/" target="_blank" rel="noopener noreferrer" aria-label="Watch on Instagram: Stop fixing your ads. Fix the margins.">
+<span class="reel-media">
+<video src="images/reels/reel-2.mp4" poster="images/reels/reel-2.webp" muted loop playsinline preload="metadata"></video>
 <span class="reel-ig" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F2F2F2" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.7" cy="6.3" r="1.1" fill="#F2F2F2" stroke="none"/></svg></span>
 <span class="reel-play" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="#F2F2F2" aria-hidden="true"><path d="M8 5.1v13.8L19 12z"/></svg></span>
-<span class="reel-cap">The one Meta setting wasting your budget</span>
+</span>
+<span class="reel-cap">Stop fixing your ads. Fix the margins.</span>
 </a>
-<a class="reel" href="https://www.instagram.com/sashikadilshan28/" target="_blank" rel="noopener noreferrer" aria-label="Watch on Instagram: How I audit an ad account in 10 minutes">
-<video src="images/reels/reel-3.mp4" poster="images/reels/reel-3.jpg" muted loop playsinline preload="metadata"></video>
-<span class="reel-shade" aria-hidden="true"></span>
+<a class="reel" href="https://www.instagram.com/sashikadilshan28/" target="_blank" rel="noopener noreferrer" aria-label="Watch on Instagram: Your 3.8 ROAS is below break-even">
+<span class="reel-media">
+<video src="images/reels/reel-3.mp4" poster="images/reels/reel-3.webp" muted loop playsinline preload="metadata"></video>
 <span class="reel-ig" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F2F2F2" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.7" cy="6.3" r="1.1" fill="#F2F2F2" stroke="none"/></svg></span>
 <span class="reel-play" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="#F2F2F2" aria-hidden="true"><path d="M8 5.1v13.8L19 12z"/></svg></span>
-<span class="reel-cap">How I audit an ad account in 10 minutes</span>
+</span>
+<span class="reel-cap">Your 3.8 ROAS is below break-even</span>
 </a>
-<a class="reel" href="https://www.instagram.com/sashikadilshan28/" target="_blank" rel="noopener noreferrer" aria-label="Watch on Instagram: Creative testing that actually tells you something">
-<video src="images/reels/reel-4.mp4" poster="images/reels/reel-4.jpg" muted loop playsinline preload="metadata"></video>
-<span class="reel-shade" aria-hidden="true"></span>
+<a class="reel" href="https://www.instagram.com/sashikadilshan28/" target="_blank" rel="noopener noreferrer" aria-label="Watch on Instagram: Why MER tells the truth and ROAS doesn’t">
+<span class="reel-media">
+<video src="images/reels/reel-4.mp4" poster="images/reels/reel-4.webp" muted loop playsinline preload="metadata"></video>
 <span class="reel-ig" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F2F2F2" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.7" cy="6.3" r="1.1" fill="#F2F2F2" stroke="none"/></svg></span>
 <span class="reel-play" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="#F2F2F2" aria-hidden="true"><path d="M8 5.1v13.8L19 12z"/></svg></span>
-<span class="reel-cap">Creative testing that actually tells you something</span>
+</span>
+<span class="reel-cap">Why MER tells the truth and ROAS doesn’t</span>
 </a>
 </div>
 </div>
