@@ -47,6 +47,15 @@ a{color:#F2F2F2}a:hover{color:#FF7A45}
 .reel-cap{display:block;margin:12px 2px 0;font-size:14px;line-height:1.4;font-weight:600;color:#F2F2F2}
 .reel:hover .reel-cap{color:#FF7A45}
 @media (prefers-reduced-motion:reduce){.reel-media,.reel-play{transition:none}.reel:hover .reel-media{transform:none}}
+.nl-grid{display:flex;flex-wrap:wrap;gap:24px;margin:8px 0 0}
+.nl-card{flex:0 1 360px;max-width:360px;display:block;text-decoration:none;color:#F2F2F2}
+.nl-shot{display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#121212;transition:border-color .25s ease,transform .25s ease}
+.nl-card:hover .nl-shot{border-color:rgba(255,122,69,.55);transform:translateY(-2px)}
+.nl-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.nl-no{display:block;margin:14px 0 0;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#FF7A45}
+.nl-title{display:block;margin:5px 0 0;font-size:17px;line-height:1.4;font-weight:600;color:#F2F2F2}
+.nl-card:hover .nl-title{color:#FF7A45}
+@media (prefers-reduced-motion:reduce){.nl-shot{transition:none}.nl-card:hover .nl-shot{transform:none}}
 .tm{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .tm-track{display:flex;width:max-content;animation:tm-ltr 64s linear infinite}
 .tm:hover .tm-track{animation-play-state:paused}
@@ -77,6 +86,7 @@ a{color:#F2F2F2}a:hover{color:#FF7A45}
 .hub p:last-child{font-size:21px !important}
 .marquee{zoom:.55}
 .tm-card{flex-basis:290px;margin:0 14px 0 0;padding:18px 20px}
+.nl-card{flex:1 1 100%;max-width:none}
 .tm-quote{font-size:14px}
 .reel-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -24px;padding:0 24px 6px;scrollbar-width:none}
 .reel-grid::-webkit-scrollbar{display:none}
@@ -371,14 +381,19 @@ Follow me on Instagram</a>
 <p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #A8A8A8">Newsletter</p>
 <h2 style="margin: 0; font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: clamp(36px, 5vw, 60px); line-height: 1.05">Get more from every ad dollar.</h2>
 <p style="margin: 0; max-width: 560px; color: #A8A8A8; font-size: 18px">Practical lessons from real campaigns on Meta, Google and TikTok: what’s working, what’s wasting money, and how to fix it. Straight to your inbox.</p>
-<form id="nl-form" action="https://app.kit.com/forms/10179817/subscriptions" method="post" style="display: flex; flex-direction: column; gap: 8px; margin: 8px 0 0; max-width: 520px">
-<label for="nl-email" style="font-size: 14px; color: #A8A8A8">Your email address</label>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<input id="nl-email" name="email_address" type="email" required autocomplete="email" placeholder="you@company.com" style="flex: 1 1 240px; min-width: 0; height: 52px; box-sizing: border-box; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(255, 122, 69, 0.4); background: #222222; color: #F2F2F2; font: inherit; font-size: 16px">
-<button id="nl-btn" type="submit" style="height: 52px; padding: 0 28px; border-radius: 999px; border: 0; background: #FF7A45; color: #121212; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Subscribe</button>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 4px 0 0">
+<a href="https://newsletter.sashikadilshan.com/profile" target="_blank" rel="noopener" style="height: 52px; display: inline-flex; align-items: center; padding: 0 30px; border-radius: 999px; background: #FF7A45; color: #121212; text-decoration: none; font-size: 16px; font-weight: 600">Subscribe free</a>
+<span style="font-size: 14px; color: #8A8A8A">Weekly. No spam, unsubscribe anytime.</span>
 </div>
-<p id="nl-msg" role="status" aria-live="polite" style="margin: 4px 0 0; font-size: 13px; color: #A8A8A8">No spam. Unsubscribe anytime.</p>
-</form>
+<!-- Issue cards. Each href points at the subscribe page until the issues are
+     published to the web in Kit; then swap in newsletter.sashikadilshan.com/posts/<slug> -->
+<div class="nl-grid">
+<a class="nl-card" href="https://newsletter.sashikadilshan.com/profile" target="_blank" rel="noopener">
+<span class="nl-shot"><img src="images/newsletter/issue-01.webp" alt="Spend less, sell more, issue 1: Your 3x ROAS might be losing you money" width="760" height="428" loading="lazy" decoding="async"></span>
+<span class="nl-no">Issue #1</span>
+<span class="nl-title">Your 3x ROAS might be losing you money.</span>
+</a>
+</div>
 </div>
 </div>
 </section>
@@ -415,21 +430,6 @@ Follow me on Instagram</a>
 
 </div>
 <script>
-(function(){
-var f=document.getElementById('nl-form'),b=document.getElementById('nl-btn'),m=document.getElementById('nl-msg');
-if(!f)return;
-f.addEventListener('submit',function(e){
-e.preventDefault();
-b.disabled=true;b.textContent='Subscribing...';
-fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
-.then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,d:d}})})
-.then(function(x){
-if(x.ok&&(!x.d.status||x.d.status==='success')){f.reset();m.style.color='#FF7A45';m.textContent='Almost done! Check your inbox to confirm your subscription.';b.textContent='Subscribed';}
-else{throw new Error()}
-})
-.catch(function(){b.disabled=false;b.textContent='Subscribe';m.style.color='#FF9466';m.textContent='Something went wrong. Please check your email and try again.';});
-});
-})();
 /* Reels: hover-to-play on desktop, play-in-view on touch */
 (function(){
   var cards=[].slice.call(document.querySelectorAll('.reel'));
