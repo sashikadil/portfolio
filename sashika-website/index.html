@@ -32,6 +32,10 @@ section,footer{scroll-margin-top:96px}
 @keyframes flow-fwd{to{stroke-dashoffset:-24}}@keyframes flow-rev{to{stroke-dashoffset:24}}
 @media (prefers-reduced-motion: reduce){.flow-fwd,.flow-rev{animation:none}}
 .stack-label{display:none}
+.nav-cta .cta-short{display:none}
+.nav-toggle{display:none;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border-radius:11px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#F2F2F2;cursor:pointer;order:2}
+.nav-toggle:hover{border-color:rgba(255,122,69,.55);color:#FF7A45}
+@media (prefers-reduced-motion:reduce){.nav-main{transition:none !important}}
 @media (max-width: 860px){.stack-line{display:none}.stack-label{display:block;width:100%;margin-top:4px !important}.stack-col{flex-basis:100% !important;display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px !important}.stack-col>div{height:auto !important;min-height:62px;padding:12px 16px !important}.stack-col>div p{font-size:15px !important}.stack-col>div p+p{font-size:12px !important}}
 a{color:#F2F2F2}a:hover{color:#FF7A45}
 .ig-cta{display:inline-flex;align-items:center;gap:10px;text-decoration:none;padding:14px 28px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:#F2F2F2;font-weight:600;font-size:17px;white-space:nowrap;transition:border-color .25s ease,color .25s ease,background-color .25s ease}
@@ -75,7 +79,7 @@ a{color:#F2F2F2}a:hover{color:#FF7A45}
 @keyframes logos-ltr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion: reduce){.marquee-track{animation-duration:110s}}
 @media (max-width: 640px){
-.nav-link{display:none !important}
+.nav-link{display:none !important}.nav-toggle{display:inline-flex !important}header>div{padding:14px 24px !important;gap:10px 12px !important}header>div>a:first-child{order:1}.nav-toggle{order:2}.nav-cta{order:3}.nav-cta .cta-long{display:none}.nav-cta .cta-short{display:inline}.nav-main{flex:1 1 100% !important;order:4;margin-left:0 !important;flex-direction:column;align-items:stretch !important;gap:0 !important;max-height:0;overflow:hidden;transition:max-height .28s ease}header.nav-open .nav-main{max-height:280px}header.nav-open .nav-link{display:flex !important;justify-content:flex-start;padding:13px 0 !important;border-top:1px solid rgba(255,255,255,.07)}
 .nav-cta{padding:10px 16px !important;font-size:14px}
 .sec-pad{padding-top:56px !important;padding-bottom:56px !important}
 .h2m{font-size:30px !important}
@@ -109,13 +113,14 @@ img{max-width:100%}
 <header style="position: sticky; top: 0; z-index: 50; background: rgba(18, 18, 18, 0.85); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.08)">
 <div style="max-width: 1280px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="#top" style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-weight: 700; font-size: 20px; text-decoration: none; color: #F2F2F2">Sashika Dilshan</a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; font-size: 15px">
+<nav id="main-nav" aria-label="Main" class="nav-main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; font-size: 15px; margin-left: auto">
 <a href="#skills" class="nav-link" style="text-decoration: none; padding: 10px 0">Skills</a>
 <a href="#clients" class="nav-link" style="text-decoration: none; padding: 10px 0">Clients</a>
 <a href="#testimonials" class="nav-link" style="text-decoration: none; padding: 10px 0">Testimonials</a>
 <a href="https://www.youtube.com/channel/UCHA5valh33kKpFqgFhTAvAw" target="_blank" rel="noopener" class="nav-link" style="text-decoration: none; padding: 10px 0; display: flex; align-items: center; gap: 6px"><svg width="24" height="17" viewBox="0 0 24 17" aria-hidden="true"><rect x="0" y="0" width="24" height="17" rx="4.5" fill="#FF0000"></rect><path d="M9.6 4.8v7.4l6.2-3.7z" fill="#FFFFFF"></path></svg>YouTube</a>
-<a href="#newsletter" class="nav-cta" style="text-decoration: none; padding: 12px 20px; border-radius: 999px; background: #FF7A45; color: #121212; font-weight: 600">Join the newsletter</a>
 </nav>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menu"><svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18"/></svg></button>
+<a href="#newsletter" class="nav-cta" style="text-decoration: none; padding: 12px 20px; border-radius: 999px; background: #FF7A45; color: #121212; font-weight: 600"><span class="cta-long">Join the newsletter</span><span class="cta-short">Subscribe</span></a>
 </div>
 </header>
 
@@ -463,6 +468,16 @@ else{throw new Error()}
 .catch(function(){b.disabled=false;b.textContent='Subscribe';m.style.color='#FF9466';m.textContent='Something went wrong. Please check your email and try again.';});
 });
 })();
+/* Mobile nav toggle */
+(function(){
+  var h=document.querySelector('header'), b=document.querySelector('.nav-toggle');
+  if(!h||!b) return;
+  function set(open){ h.classList.toggle('nav-open',open); b.setAttribute('aria-expanded',open?'true':'false'); }
+  b.addEventListener('click',function(){ set(!h.classList.contains('nav-open')); });
+  h.querySelectorAll('.nav-link').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') set(false); });
+})();
+
 /* Reels: hover-to-play on desktop, play-in-view on touch */
 (function(){
   var cards=[].slice.call(document.querySelectorAll('.reel'));
